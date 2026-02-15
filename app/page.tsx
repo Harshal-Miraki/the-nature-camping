@@ -1,14 +1,23 @@
-import Hero from '@/components/Hero';
+import Hero from "@/components/Hero";
+import AboutSection from "@/components/home/AboutSection";
+import JournalSection from "@/components/home/JournalSection";
+import MapSection from "@/components/home/MapSection";
+import TestimonialsSection from "@/components/home/TestimonialsSection";
+import PricingSection from "@/components/home/PricingSection";
+import CTASection from "@/components/home/CTASection";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main>
+    <main className="bg-white">
       <Hero />
-      <div className="h-screen bg-white dark:bg-black flex items-center justify-center p-10">
-        <h2 className="text-4xl font-bold text-center">
-          More content continues here...
-        </h2>
-      </div>
+      <AboutSection />
+      <JournalSection />
+      <MapSection />
+      <TestimonialsSection />
+      <PricingSection />
+      <CTASection />
+      <Footer />
     </main>
   );
 }

@@ -1,28 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  /* Extracted Palette */
+  --color-brand-primary: #D97706; /* Burnt Orange */
+  --color-brand-secondary: #475569; /* Slate Blue */
+  
+  /* Enforced Light Mode */
+  --background: #FDF8F1; /* Warm Cream */
+  --foreground: #1E293B; /* Deep Charcoal */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-brand-primary: var(--color-brand-primary);
+  --color-brand-secondary: var(--color-brand-secondary);
   --font-serif: var(--font-playfair);
   --font-sans: var(--font-poppins);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Force light mode regardless of system preference */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }
 
 @keyframes fade-in-up {

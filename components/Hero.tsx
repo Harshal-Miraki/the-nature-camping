@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { Tent, Mountain, ShieldCheck } from 'lucide-react';
 
 export default function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -64,6 +65,10 @@ export default function Hero() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    // Enhance rendering quality
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
     const img = images[frameIndex];
 
     // Helper to simulate "background-size: cover"
@@ -124,12 +129,44 @@ export default function Hero() {
 
         {/* Overlay Content */}
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/30 text-white z-10">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-center tracking-tighter opacity-0 animate-fade-in-up" style={{ animationDelay: '0.5s', animationFillMode: 'forwards' }}>
-            Reconnect with Nature
-          </h1>
-          <p className="mt-4 text-xl md:text-2xl font-sans font-light tracking-wide text-zinc-200 opacity-0 animate-fade-in-up" style={{ animationDelay: '1s', animationFillMode: 'forwards' }}>
-            Premium Camping Experiences
-          </p>
+          <div className="flex flex-col items-center justify-center pb-20 md:pb-36">
+            <h1 className="text-6xl md:text-6xl lg:text-7xl font-serif font-bold text-center tracking-tighter opacity-0 animate-fade-in-up" style={{ animationDelay: '0.5s', animationFillMode: 'forwards' }}>
+              Reconnect with Nature
+            </h1>
+            <p className="mt-4 text-xl md:text-2xl font-sans font-light tracking-wide text-zinc-200 opacity-0 animate-fade-in-up" style={{ animationDelay: '1s', animationFillMode: 'forwards' }}>
+              Premium Camping Experiences
+            </p>
+          </div>
+          <div className="absolute bottom-10 md:bottom-20 w-full px-2 md:px-20 grid grid-cols-3 gap-2 md:gap-12 opacity-0 animate-fade-in-up" style={{ animationDelay: '1.5s', animationFillMode: 'forwards' }}>
+
+            {/* Feature 1 */}
+            <div className="flex flex-col items-center text-center">
+              <Tent className="w-6 h-6 md:w-10 md:h-10 text-white mb-2 md:mb-3" strokeWidth={1.5} />
+              <h3 className="text-xs md:text-xl font-serif font-semibold text-white mb-1">Exclusive Locations</h3>
+              <p className="hidden sm:block text-[10px] md:text-sm text-zinc-300 font-sans max-w-[250px]">
+                Discover pristine, secluded spots scattered across nature's finest landscapes.
+              </p>
+            </div>
+
+            {/* Feature 2 */}
+            <div className="flex flex-col items-center text-center">
+              <Mountain className="w-6 h-6 md:w-10 md:h-10 text-white mb-2 md:mb-3" strokeWidth={1.5} />
+              <h3 className="text-xs md:text-xl font-serif font-semibold text-white mb-1">Curated Experiences</h3>
+              <p className="hidden sm:block text-[10px] md:text-sm text-zinc-300 font-sans max-w-[250px]">
+                Every journey is tailored to provide a unique connection with the outdoors.
+              </p>
+            </div>
+
+            {/* Feature 3 */}
+            <div className="flex flex-col items-center text-center">
+              <ShieldCheck className="w-6 h-6 md:w-10 md:h-10 text-white mb-2 md:mb-3" strokeWidth={1.5} />
+              <h3 className="text-xs md:text-xl font-serif font-semibold text-white mb-1">Comfort & Safety</h3>
+              <p className="hidden sm:block text-[10px] md:text-sm text-zinc-300 font-sans max-w-[250px]">
+                Enjoy peace of mind with our premium safety standards and luxury amenities.
+              </p>
+            </div>
+
+          </div>
         </div>
       </div>
     </div>
