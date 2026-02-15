@@ -83,7 +83,7 @@ export default function PricingSection() {
     return (
         <>
             <BookingModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-            <section className="bg-[var(--background)] py-20 md:py-32 px-4 md:px-20 overflow-hidden relative">
+            <section id="pricing" className="bg-[var(--background)] py-20 md:py-32 px-4 md:px-20 overflow-hidden relative">
                 {/* Subtle background glow */}
                 <div className="absolute top-0 right-0 w-[60%] h-[60%] bg-gradient-to-bl from-[var(--color-brand-primary)]/5 to-transparent blur-3xl rounded-full pointer-events-none" />
                 <div className="absolute bottom-0 left-0 w-[40%] h-[40%] bg-gradient-to-tr from-[var(--color-brand-primary)]/3 to-transparent blur-3xl rounded-full pointer-events-none" />

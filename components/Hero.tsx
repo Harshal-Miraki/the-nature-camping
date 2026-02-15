@@ -120,7 +120,7 @@ export default function Hero() {
   }, [frameIndex, images]);
 
   return (
-    <div ref={containerRef} className="relative h-[500vh] w-full bg-black">
+    <div id="home" ref={containerRef} className="relative h-[500vh] w-full bg-black">
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         <canvas
           ref={canvasRef}

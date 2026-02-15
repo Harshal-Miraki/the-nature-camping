@@ -49,7 +49,7 @@ export default function JournalSection() {
     const y3 = useTransform(scrollYProgress, [0, 1], [0, -80]);
 
     return (
-        <section ref={containerRef} className="bg-[var(--background)] py-20 md:py-32 overflow-hidden">
+        <section id="gallery" ref={containerRef} className="bg-[var(--background)] py-20 md:py-32 overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 md:px-10">
 
                 {/* Header */}

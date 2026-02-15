@@ -32,7 +32,7 @@ const testimonials = [
 
 export default function TestimonialsSection() {
     return (
-        <section className="bg-[var(--background)] py-20 overflow-hidden border-t border-[var(--foreground)]/5">
+        <section id="testimonials" className="bg-[var(--background)] py-20 overflow-hidden border-t border-[var(--foreground)]/5">
 
             <div className="text-center mb-16 space-y-4 px-4">
                 <span className="text-[var(--color-brand-primary)] font-sans tracking-widest text-xs uppercase font-bold">

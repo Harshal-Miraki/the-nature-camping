@@ -1,7 +1,6 @@
 'use client';
 
-import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
@@ -16,12 +15,23 @@ export default function Navbar() {
     }, []);
 
     const navLinks = [
-        { name: 'Home', href: '/' },
-        { name: 'Destinations', href: '/destinations' },
-        { name: 'Experiences', href: '/experiences' },
-        { name: 'Gallery', href: '/gallery' },
-        { name: 'About', href: '/about' },
+        { name: 'Home', href: '#home' },
+        { name: 'About', href: '#about' },
+        { name: 'Gallery', href: '#gallery' },
+        { name: 'Location', href: '#location' },
+        { name: 'Testimonials', href: '#testimonials' },
+        { name: 'Pricing', href: '#pricing' },
     ];
+
+    const scrollToSection = useCallback((e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>, href: string) => {
+        e.preventDefault();
+        const id = href.replace('#', '');
+        const el = document.getElementById(id);
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        setIsOpen(false);
+    }, []);
 
     return (
         <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] md:w-auto transition-all duration-300">
@@ -33,7 +43,7 @@ export default function Navbar() {
                 }
       `}>
 
-                {/* Logo / Brand (Mobile only or always visible if preferred) */}
+                {/* Logo / Brand (Mobile only) */}
                 <div className="md:hidden -ml-4">
                     <img
                         src="https://ik.imagekit.io/1s1zyxkfn/logo-nature-text.png"
@@ -55,10 +65,11 @@ export default function Navbar() {
                 <ul className="hidden md:flex items-center gap-8">
                     {navLinks.map((link) => (
                         <li key={link.name}>
-                            <Link
+                            <a
                                 href={link.href}
+                                onClick={(e) => scrollToSection(e, link.href)}
                                 className={`
-                  text-sm font-medium tracking-wide transition-colors font-sans hover:scale-105 transform duration-200
+                  text-sm font-medium tracking-wide transition-colors font-sans hover:scale-105 transform duration-200 cursor-pointer
                   ${scrolled
                                         ? 'text-zinc-600 hover:text-[var(--color-brand-primary)]'
                                         : 'text-white/90 hover:text-white hover:shadow-[0_0_20px_rgba(255,255,255,0.5)]'
@@ -66,11 +77,14 @@ export default function Navbar() {
                 `}
                             >
                                 {link.name}
-                            </Link>
+                            </a>
                         </li>
                     ))}
                     <li>
-                        <button className="ml-4 bg-brand-primary text-white px-5 py-2 rounded-full text-sm font-light w-max hover:bg-brand-secondary transition-colors font-sans shadow-md">
+                        <button
+                            onClick={(e) => scrollToSection(e, '#pricing')}
+                            className="ml-4 bg-brand-primary text-white px-5 py-2 rounded-full text-sm font-light w-max hover:bg-brand-secondary transition-colors font-sans shadow-md cursor-pointer"
+                        >
                             Book Now
                         </button>
                     </li>
@@ -79,7 +93,7 @@ export default function Navbar() {
                 {/* Mobile Menu Button */}
                 <button
                     onClick={() => setIsOpen(!isOpen)}
-                    className={`md:hidden p-2 focus:outline-none ${scrolled ? 'text-zinc-800' : 'text-white'}`}
+                    className={`md:hidden p-2 focus:outline-none cursor-pointer ${scrolled ? 'text-zinc-800' : 'text-white'}`}
                 >
                     <div className="w-6 h-6 flex flex-col justify-center gap-1.5">
                         <span className={`block w-full h-0.5 transition-transform ${scrolled ? 'bg-zinc-800' : 'bg-white'} ${isOpen ? 'rotate-45 translate-y-2' : ''}`} />
@@ -94,16 +108,19 @@ export default function Navbar() {
                 <div className="absolute top-full mt-4 left-0 w-full md:hidden">
                     <div className="bg-black/80 backdrop-blur-xl rounded-2xl border border-white/10 p-4 flex flex-col gap-4 shadow-2xl animate-fade-in-up">
                         {navLinks.map((link) => (
-                            <Link
+                            <a
                                 key={link.name}
                                 href={link.href}
-                                className="text-white/80 hover:text-white text-lg font-medium text-center font-sans"
-                                onClick={() => setIsOpen(false)}
+                                className="text-white/80 hover:text-white text-lg font-medium text-center font-sans cursor-pointer"
+                                onClick={(e) => scrollToSection(e, link.href)}
                             >
                                 {link.name}
-                            </Link>
+                            </a>
                         ))}
-                        <button className="bg-brand-primary text-white w-full py-3 rounded-xl font-semibold mt-2 font-sans shadow-md hover:bg-brand-secondary transition-colors">
+                        <button
+                            onClick={(e) => scrollToSection(e, '#pricing')}
+                            className="bg-brand-primary text-white w-full py-3 rounded-xl font-semibold mt-2 font-sans shadow-md hover:bg-brand-secondary transition-colors cursor-pointer"
+                        >
                             Book Your Stay
                         </button>
                     </div>

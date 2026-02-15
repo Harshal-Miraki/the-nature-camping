@@ -15,6 +15,7 @@ export default function AboutSection() {
 
     return (
         <section
+            id="about"
             ref={containerRef}
             className="bg-[var(--background)] min-h-screen flex items-center justify-center py-20 px-4 md:px-20 overflow-hidden"
         >

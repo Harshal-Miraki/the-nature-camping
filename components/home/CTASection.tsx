@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 export default function CTASection() {
     return (
-        <section className="bg-[var(--background)] py-32 px-4 md:px-20 overflow-hidden relative">
+        <section id="contact" className="bg-[var(--background)] py-32 px-4 md:px-20 overflow-hidden relative">
             <div className="max-w-4xl mx-auto text-center relative z-10">
 
                 <motion.div

@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 
 export default function MapSection() {
     return (
-        <section className="bg-[var(--background)] py-20 md:py-32 px-4 md:px-20 overflow-hidden">
+        <section id="location" className="bg-[var(--background)] py-20 md:py-32 px-4 md:px-20 overflow-hidden">
             <div className="max-w-7xl mx-auto text-center space-y-12">
 
                 {/* Title Group */}
