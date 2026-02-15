@@ -1,10 +1,12 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { useBooking } from './BookingProvider';
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const { openBooking } = useBooking();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -82,7 +84,7 @@ export default function Navbar() {
                     ))}
                     <li>
                         <button
-                            onClick={(e) => scrollToSection(e, '#pricing')}
+                            onClick={() => { openBooking(); setIsOpen(false); }}
                             className="ml-4 bg-brand-primary text-white px-5 py-2 rounded-full text-sm font-light w-max hover:bg-brand-secondary transition-colors font-sans shadow-md cursor-pointer"
                         >
                             Book Now
@@ -118,7 +120,7 @@ export default function Navbar() {
                             </a>
                         ))}
                         <button
-                            onClick={(e) => scrollToSection(e, '#pricing')}
+                            onClick={() => { openBooking(); setIsOpen(false); }}
                             className="bg-brand-primary text-white w-full py-3 rounded-xl font-semibold mt-2 font-sans shadow-md hover:bg-brand-secondary transition-colors cursor-pointer"
                         >
                             Book Your Stay

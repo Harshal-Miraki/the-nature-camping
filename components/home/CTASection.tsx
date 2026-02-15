@@ -1,9 +1,11 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import Link from 'next/link';
+import { useBooking } from '@/components/BookingProvider';
 
 export default function CTASection() {
+    const { openBooking } = useBooking();
+
     return (
         <section id="contact" className="bg-[var(--background)] py-32 px-4 md:px-20 overflow-hidden relative">
             <div className="max-w-4xl mx-auto text-center relative z-10">
@@ -24,12 +26,12 @@ export default function CTASection() {
                     </p>
 
                     <div className="pt-8">
-                        <Link
-                            href="/#book"
-                            className="inline-block bg-[var(--foreground)] text-[var(--background)] px-10 py-5 rounded-full text-lg font-bold uppercase tracking-widest hover:bg-[var(--color-brand-primary)] hover:scale-105 transition-all duration-300 shadow-xl"
+                        <button
+                            onClick={openBooking}
+                            className="inline-block bg-[var(--foreground)] text-[var(--background)] px-10 py-5 rounded-full text-lg font-bold uppercase tracking-widest hover:bg-[var(--color-brand-primary)] hover:scale-105 transition-all duration-300 shadow-xl cursor-pointer"
                         >
                             Book Your Stay
-                        </Link>
+                        </button>
                     </div>
                 </motion.div>
 
